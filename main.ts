@@ -51,6 +51,13 @@ try {
   process.exitCode = 1;
 }
 
+// Post-write check: the dossier the judge reads must actually be on disk and non-empty.
+const dossierPath = join(out, 'dossier.json');
+if (!existsSync(dossierPath) || lstatSync(dossierPath).size === 0) {
+  console.error(`main.ts: dossier.json missing or empty at ${dossierPath}`);
+  process.exitCode = 1;
+}
+
 // ---- dossier refusals: this block is the same in every make.fun game and app kit's main.ts ----
 
 /**
